@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvoicePulse Pro — Invoice & Act Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      #invoice-preview {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- Top Navbar -->
+  <header class="no-print border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-600/30">
+          IP
+        </div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tight text-white">InvoicePulse <span class="text-indigo-400">Pro</span></h1>
+          <p data-i18n="subtitle" class="text-xs text-slate-400 hidden sm:block">Smart Invoice & Act Generator</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Switcher -->
+        <div class="flex items-center bg-slate-950 border border-slate-800 rounded-lg p-1">
+          <button id="lang-en" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition">EN</button>
+          <button id="lang-ua" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition">UA</button>
+        </div>
+
+        <button id="btn-reset" type="button" data-i18n="btnReset" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 transition">
+          Reset
+        </button>
+
+        <button id="btn-print" type="button" data-i18n="btnPrint" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+    <!-- Main Workspace -->
+  <main id="app-workspace" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- Left Column: Editor Form -->
+    <section class="no-print lg:col-span-5 space-y-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <h2 data-i18n="editorTitle" class="text-base font-semibold text-white border-b border-slate-800 pb-3">Document Details</h2>
+
+      <!-- Type & Currency -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label data-i18n="labelDocType" class="block text-xs font-medium text-slate-400 mb-1.5">Document Type</label>
+          <select id="doc-type" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+            <option value="invoice" data-i18n="optInvoice">Invoice</option>
+            <option value="act" data-i18n="optAct">Act of Acceptance</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="labelCurrency" class="block text-xs font-medium text-slate-400 mb-1.5">Currency</label>
+          <select id="doc-currency" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="₴">UAH (₴)</option>
+            <option value="£">GBP (£)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Number & Dates -->
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <label data-i18n="labelNumber" class="block text-xs font-medium text-slate-400 mb-1.5">Number</label>
+          <input id="doc-number" type="text" placeholder="INV-001" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label data-i18n="labelIssueDate" class="block text-xs font-medium text-slate-400 mb-1.5">Issue Date</label>
+          <input id="doc-date" type="date" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label data-i18n="labelDueDate" class="block text-xs font-medium text-slate-400 mb-1.5">Due Date</label>
+          <input id="doc-due" type="date" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+      </div>
+
+      <!-- From (Sender) -->
+      <div class="space-y-3 pt-2 border-t border-slate-800/80">
+        <h3 data-i18n="senderTitle" class="text-xs font-semibold uppercase tracking-wider text-indigo-400">From (Your Details)</h3>
+        <input id="sender-name" type="text" data-i18n-ph="phSenderName" placeholder="Your Name or Company" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        <textarea id="sender-info" rows="2" data-i18n-ph="phSenderInfo" placeholder="Address, Tax ID, Email, IBAN..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
+      </div>
+
+      <!-- To (Client) -->
+      <div class="space-y-3 pt-2 border-t border-slate-800/80">
+        <h3 data-i18n="clientTitle" class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Bill To (Client)</h3>
+        <input id="client-name" type="text" data-i18n-ph="phClientName" placeholder="Client Name or Company" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        <textarea id="client-info" rows="2" data-i18n-ph="phClientInfo" placeholder="Client Address, Tax ID, Email..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
+      </div>
+
+            <!-- Line Items -->
+      <div class="space-y-3 pt-2 border-t border-slate-800/80">
+        <div class="flex items-center justify-between">
+          <h3 data-i18n="itemsTitle" class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Items / Services</h3>
+          <button id="btn-add-item" type="button" data-i18n="btnAddItem" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition">
+            + Add Item
+          </button>
+        </div>
+        <div id="items-editor-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Tax & Discount -->
+      <div class="grid grid-cols-2 gap-4 pt-2 border-t border-slate-800/80">
+        <div>
+          <label data-i18n="labelTax" class="block text-xs font-medium text-slate-400 mb-1.5">Tax / VAT (%)</label>
+          <input id="doc-tax" type="number" min="0" max="100" step="0.1" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label data-i18n="labelDiscount" class="block text-xs font-medium text-slate-400 mb-1.5">Discount (%)</label>
+          <input id="doc-discount" type="number" min="0" max="100" step="0.1" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+      </div>
+
+      <!-- Notes / Terms -->
+      <div class="pt-2 border-t border-slate-800/80">
+        <label data-i18n="labelNotes" class="block text-xs font-medium text-slate-400 mb-1.5">Notes / Payment Terms</label>
+        <textarea id="doc-notes" rows="2" data-i18n-ph="phNotes" placeholder="Thank you for your business! Payment within 7 days." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea>
+      </div>
+    </section>
+
+        <!-- Right Column: Live A4 Document Preview -->
+    <section class="lg:col-span-7 lg:sticky lg:top-24">
+      <div id="invoice-preview" class="bg-white text-slate-900 rounded-2xl p-6 sm:p-10 shadow-2xl border border-slate-200 space-y-8">
+        
+        <!-- Document Header -->
+        <div class="flex flex-col sm:flex-row justify-between items-start gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <span id="prev-doc-type" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-600 mb-2">
+              INVOICE
+            </span>
+            <h2 id="prev-number" class="text-2xl font-extrabold text-slate-900">#INV-001</h2>
+          </div>
+          <div class="sm:text-right text-sm text-slate-600 space-y-1">
+            <p><span data-i18n="prevDateLabel" class="font-medium text-slate-500">Issue Date:</span> <span id="prev-date" class="font-semibold text-slate-900">—</span></p>
+            <p><span data-i18n="prevDueLabel" class="font-medium text-slate-500">Due Date:</span> <span id="prev-due" class="font-semibold text-slate-900">—</span></p>
+          </div>
+        </div>
+
+        <!-- Parties (From & Bill To) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+          <div class="space-y-1">
+            <p data-i18n="prevFromLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400">From</p>
+            <p id="prev-sender-name" class="font-bold text-slate-900 text-base">Your Company</p>
+            <p id="prev-sender-info" class="text-slate-600 whitespace-pre-line leading-relaxed">—</p>
+          </div>
+          <div class="space-y-1">
+            <p data-i18n="prevToLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400">Bill To</p>
+            <p id="prev-client-name" class="font-bold text-slate-900 text-base">Client Name</p>
+            <p id="prev-client-info" class="text-slate-600 whitespace-pre-line leading-relaxed">—</p>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b-2 border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th data-i18n="thDesc" class="py-3 pr-4">Description</th>
+                <th data-i18n="thQty" class="py-3 px-2 text-right">Qty</th>
+                <th data-i18n="thPrice" class="py-3 px-2 text-right">Price</th>
+                <th data-i18n="thTotal" class="py-3 pl-4 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="prev-items-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <!-- Totals -->
+        <div class="flex justify-end pt-2">
+          <div class="w-full sm:w-64 space-y-2 text-sm">
+            <div class="flex justify-between text-slate-600">
+              <span data-i18n="prevSubtotal">Subtotal</span>
+              <span id="prev-subtotal" class="font-semibold text-slate-900">$0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span><span data-i18n="prevDiscount">Discount</span> (<span id="prev-discount-rate">0</span>%)</span>
+              <span id="prev-discount-val" class="font-semibold text-emerald-600">-$0.00</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span><span data-i18n="prevTax">Tax</span> (<span id="prev-tax-rate">0</span>%)</span>
+              <span id="prev-tax-val" class="font-semibold text-slate-900">+$0.00</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-slate-900 border-t-2 border-slate-900 pt-2">
+              <span data-i18n="prevGrandTotal">Total Due</span>
+              <span id="prev-grand-total" class="text-indigo-600">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes & Signatures -->
+        <div class="border-t border-slate-200 pt-6 flex flex-col sm:flex-row justify-between gap-6 text-xs text-slate-500">
+          <div class="max-w-md space-y-1">
+            <p data-i18n="prevNotesLabel" class="font-bold uppercase tracking-wider text-slate-400">Notes & Terms</p>
+            <p id="prev-notes" class="whitespace-pre-line leading-relaxed text-slate-600">—</p>
+          </div>
+          <div class="sm:w-48 pt-6 sm:pt-8 border-b border-slate-300 text-center">
+            <span data-i18n="prevSignature" class="text-[11px] uppercase tracking-wider text-slate-400">Authorized Signature</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
