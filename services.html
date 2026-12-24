@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services &amp; Contact — InvoicePulse Accounting Template</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#FAF6F0] text-stone-800 min-h-screen font-sans antialiased flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="border-b border-stone-200 bg-white/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-emerald-600 group-hover:bg-emerald-500 transition flex items-center justify-center font-bold text-white shadow-lg shadow-emerald-600/20">
+            IP
+          </div>
+          <div>
+            <span class="font-bold text-lg tracking-tight text-stone-900 block leading-none">InvoicePulse</span>
+            <span data-i18n="subtitle" class="text-xs text-slate-400 hidden sm:block mt-0.5">Accounting &amp; Billing Suite</span>
+          </div>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium">
+          <a href="index.html" data-i18n="navHome" class="text-stone-600 hover:text-stone-900 transition">Home</a>
+          <a href="services.html" data-i18n="navServices" class="text-emerald-400 font-semibold">Services</a>
+          <a href="invoice-tool.html" data-i18n="navTool" class="text-stone-600 hover:text-stone-900 transition">Invoice Tool</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Language Switcher -->
+        <div class="flex items-center bg-[#FAF6F0] border border-stone-200 rounded-lg p-0.5">
+          <button id="lang-en" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md transition">EN</button>
+          <button id="lang-ua" type="button" class="px-2.5 py-1 text-xs font-medium rounded-md transition">UA</button>
+        </div>
+
+        <a href="invoice-tool.html" data-i18n="ctaPortal" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg shadow-lg shadow-emerald-600/20 transition">
+          Client Portal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-20">
+    <!-- Page Header & Detailed Services -->
+    <section>
+      <div class="max-w-2xl mb-12">
+        <span data-i18n="srvPageBadge" class="text-xs font-semibold uppercase tracking-wider text-emerald-400">What We Do</span>
+        <h1 data-i18n="srvPageTitle" class="text-3xl sm:text-4xl font-extrabold text-stone-900 mt-2 mb-4">Tailored Accounting &amp; Tax Advisory</h1>
+        <p data-i18n="srvPageDesc" class="text-slate-400">From daily bank reconciliations to international B2B invoicing, our certified specialists handle your numbers.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white border border-stone-200 rounded-2xl p-6">
+          <h3 data-i18n="srvDetail1Title" class="text-lg font-semibold text-stone-900 mb-2">Monthly Bookkeeping &amp; Reporting</h3>
+          <p data-i18n="srvDetail1Desc" class="text-sm text-slate-400 leading-relaxed">Complete Profit &amp; Loss, Balance Sheet, and Cash Flow statements delivered by the 5th of every month.</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-6">
+          <h3 data-i18n="srvDetail2Title" class="text-lg font-semibold text-stone-900 mb-2">Cross-Border Invoicing &amp; Acts</h3>
+          <p data-i18n="srvDetail2Desc" class="text-sm text-slate-400 leading-relaxed">Compliant multi-currency invoices and acts of acceptance ready for EU, US, and Ukrainian contractors.</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-6">
+          <h3 data-i18n="srvDetail3Title" class="text-lg font-semibold text-stone-900 mb-2">Payroll &amp; Contractor Payouts</h3>
+          <p data-i18n="srvDetail3Desc" class="text-sm text-slate-400 leading-relaxed">Automated salary calculations, tax withholdings, and timely disbursement schedules.</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-6">
+          <h3 data-i18n="srvDetail4Title" class="text-lg font-semibold text-stone-900 mb-2">Virtual CFO &amp; Financial Modeling</h3>
+          <p data-i18n="srvDetail4Desc" class="text-sm text-slate-400 leading-relaxed">Unit economics, runway forecasting, and investor-ready financial decks for scaling tech teams.</p>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ & Contact Grid -->
+    <section id="contact" class="grid lg:grid-cols-2 gap-10 items-start pt-4 border-t border-stone-200/80">
+      <!-- FAQ -->
+      <div>
+        <h2 data-i18n="faqTitle" class="text-2xl font-bold text-stone-900 mb-6">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <details class="bg-white border border-stone-200 rounded-xl p-4 group" open>
+            <summary data-i18n="faq1Q" class="font-medium text-stone-900 cursor-pointer">How fast can we onboard our company?</summary>
+            <p data-i18n="faq1A" class="text-sm text-slate-400 mt-2 leading-relaxed">Onboarding takes 24 to 48 hours. We review your current ledger, set up access, and assign a dedicated accountant.</p>
+          </details>
+          <details class="bg-white border border-stone-200 rounded-xl p-4 group">
+            <summary data-i18n="faq2Q" class="font-medium text-stone-900 cursor-pointer">Is the Invoice Generator free for clients?</summary>
+            <p data-i18n="faq2A" class="text-sm text-slate-400 mt-2 leading-relaxed">Yes! Anyone can use our browser-based Invoice &amp; Act Generator to issue multi-currency PDFs with automatic local saving.</p>
+          </details>
+          <details class="bg-white border border-stone-200 rounded-xl p-4 group">
+            <summary data-i18n="faq3Q" class="font-medium text-stone-900 cursor-pointer">Do you support multi-currency accounting?</summary>
+            <p data-i18n="faq3A" class="text-sm text-slate-400 mt-2 leading-relaxed">We handle USD, EUR, GBP, and UAH transactions with automated exchange rate tracking.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8">
+        <h2 data-i18n="contactTitle" class="text-2xl font-bold text-stone-900 mb-2">Request a Free Consultation</h2>
+        <p data-i18n="contactDesc" class="text-sm text-slate-400 mb-6">Leave your details and our senior advisor will reach out within 2 business hours.</p>
+
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label data-i18n="lblName" class="block text-xs font-medium text-slate-400 mb-1">Full Name</label>
+            <input type="text" required placeholder="Alex Morgan" class="w-full bg-[#FAF6F0] border border-stone-200 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 outline-none" />
+          </div>
+          <div>
+            <label data-i18n="lblEmail" class="block text-xs font-medium text-slate-400 mb-1">Work Email</label>
+            <input type="email" required placeholder="alex@company.com" class="w-full bg-[#FAF6F0] border border-stone-200 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 outline-none" />
+          </div>
+          <div>
+            <label data-i18n="lblMessage" class="block text-xs font-medium text-slate-400 mb-1">Company Size &amp; Needs</label>
+            <textarea rows="3" required placeholder="15 employees, monthly bookkeeping &amp; tax filing..." class="w-full bg-[#FAF6F0] border border-stone-200 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 outline-none"></textarea>
+          </div>
+          <button type="submit" data-i18n="btnSendRequest" class="w-full py-3 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-lg shadow-emerald-600/20 transition">
+            Send Request
+          </button>
+          <p id="contact-status" data-i18n="contactSuccess" class="hidden text-xs text-emerald-400 font-medium text-center pt-1">
+            ✓ Thank you! Your inquiry has been received.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white/60 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div data-i18n="footerCopy">© 2026 InvoicePulse Accounting &amp; Financial Consulting.</div>
+      <div class="flex items-center gap-6">
+        <a href="index.html" data-i18n="navHome" class="hover:text-stone-900 transition">Home</a>
+        <a href="services.html" data-i18n="navServices" class="hover:text-stone-900 transition">Services</a>
+        <a href="invoice-tool.html" data-i18n="navTool" class="hover:text-stone-900 transition">Invoice Tool</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
