@@ -149,9 +149,15 @@ function renderPreview() {
 function renderAll() {
   renderItemsEditor();
   renderPreview();
+}
 
-  document.getElementById("lang-en")?.addEventListener("click", () => applyLanguage("en"));
-  document.getElementById("lang-ua")?.addEventListener("click", () => applyLanguage("ua"));
+function initEvents() {
+  document
+    .getElementById("lang-en")
+    ?.addEventListener("click", () => applyLanguage("en"));
+  document
+    .getElementById("lang-ua")
+    ?.addEventListener("click", () => applyLanguage("ua"));
 
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
@@ -165,10 +171,18 @@ function renderAll() {
   if (!document.getElementById("doc-type")) return;
 
   const map = {
-    "doc-type": "type", "doc-currency": "currency", "doc-number": "number",
-    "doc-date": "date", "doc-due": "due", "sender-name": "senderName",
-    "sender-info": "senderInfo", "client-name": "clientName", "client-info": "clientInfo",
-    "doc-tax": "tax", "doc-discount": "discount", "doc-notes": "notes"
+    "doc-type": "type",
+    "doc-currency": "currency",
+    "doc-number": "number",
+    "doc-date": "date",
+    "doc-due": "due",
+    "sender-name": "senderName",
+    "sender-info": "senderInfo",
+    "client-name": "clientName",
+    "client-info": "clientInfo",
+    "doc-tax": "tax",
+    "doc-discount": "discount",
+    "doc-notes": "notes",
   };
 
   Object.entries(map).forEach(([id, key]) => {
@@ -180,24 +194,29 @@ function renderAll() {
     });
   });
 
-  document.getElementById("items-editor-list").addEventListener("input", (e) => {
-    const idx = e.target.getAttribute("data-idx");
-    const field = e.target.getAttribute("data-field");
-    if (idx !== null && field) {
-      state.items[idx][field] = field === "desc" ? e.target.value : Number(e.target.value);
-      saveState();
-      renderPreview();
-    }
-  });
+  document
+    .getElementById("items-editor-list")
+    .addEventListener("input", (e) => {
+      const idx = e.target.getAttribute("data-idx");
+      const field = e.target.getAttribute("data-field");
+      if (idx !== null && field) {
+        state.items[idx][field] =
+          field === "desc" ? e.target.value : Number(e.target.value);
+        saveState();
+        renderPreview();
+      }
+    });
 
-  document.getElementById("items-editor-list").addEventListener("click", (e) => {
-    const idx = e.target.getAttribute("data-remove");
-    if (idx !== null && state.items.length > 1) {
-      state.items.splice(Number(idx), 1);
-      saveState();
-      renderAll();
-    }
-  });
+  document
+    .getElementById("items-editor-list")
+    .addEventListener("click", (e) => {
+      const idx = e.target.getAttribute("data-remove");
+      if (idx !== null && state.items.length > 1) {
+        state.items.splice(Number(idx), 1);
+        saveState();
+        renderAll();
+      }
+    });
 
   document.getElementById("btn-add-item").addEventListener("click", () => {
     state.items.push({ desc: "", qty: 1, price: 0 });
@@ -205,7 +224,9 @@ function renderAll() {
     renderAll();
   });
 
-  document.getElementById("btn-print").addEventListener("click", () => window.print());
+  document
+    .getElementById("btn-print")
+    .addEventListener("click", () => window.print());
 
   document.getElementById("btn-reset").addEventListener("click", () => {
     if (confirm(I18N[currentLang].confirmReset)) {
@@ -220,4 +241,3 @@ function renderAll() {
 if (document.getElementById("doc-type")) syncInputsFromState();
 initEvents();
 applyLanguage(currentLang);
-
